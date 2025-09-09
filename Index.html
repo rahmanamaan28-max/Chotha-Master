@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document to Chotha Converter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Black', 'Arial MT Black', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            line-height: 1;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #34495e;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #1abc9c;
+        }
+        
+        h1 {
+            font-size: 28px;
+            color: #1abc9c;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            color: #bdc3c7;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .upload-container {
+            background-color: #2c3e50;
+            border: 2px dashed #1abc9c;
+            border-radius: 5px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-container:hover {
+            background-color: #2c3e90;
+        }
+        
+        .upload-container p {
+            margin-bottom: 15px;
+            color: #ecf0f1;
+        }
+        
+        .upload-btn {
+            background-color: #1abc9c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .upload-btn:hover {
+            background-color: #16a085;
+        }
+        
+        #file-input {
+            display: none;
+        }
+        
+        .preview-container {
+            margin-bottom: 20px;
+        }
+        
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #7f8c8d;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #1abc9c;
+        }
+        
+        .action-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        
+        .action-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .preview-content {
+            background-color: #2c3e50;
+            border: 1px solid #7f8c8d;
+            border-radius: 5px;
+            padding: 15px;
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-size: 14px;
+            line-height: 1;
+            white-space: pre-wrap;
+        }
+        
+        .chotha-container {
+            margin-bottom: 20px;
+        }
+        
+        .chotha-content {
+            background-color: #2c3e50;
+            border: 1px solid #7f8c8d;
+            border-radius: 5px;
+            padding: 15px;
+            min-height: 300px;
+            max-height: 500px;
+            overflow-y: auto;
+            font-size: 12px;
+            line-height: 1;
+            white-space: pre-wrap;
+            font-family: 'Arial Black', 'Arial MT Black', Arial, sans-serif;
+        }
+        
+        .download-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .download-btn {
+            background-color: #9b59b6;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .download-btn:hover {
+            background-color: #8e44ad;
+        }
+        
+        .file-info {
+            margin-top: 10px;
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .example-chotha {
+            color: #95a5a6;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DOCUMENT TO CHOTHA CONVERTER</h1>
+            <p class="description">Upload any document, get a text preview, and convert it into compact Chotha notes</p>
+        </header>
+        
+        <div class="upload-container" id="upload-area">
+            <p>Click or drag & drop to upload a document</p>
+            <button class="upload-btn">Choose File</button>
+            <input type="file" id="file-input" accept=".txt,.pdf,.doc,.docx,.ppt,.pptx">
+            <p class="file-info" id="file-info">Supported formats: PDF, DOC, DOCX, PPT, PPTX, TXT</p>
+        </div>
+        
+        <div class="preview-container">
+            <div class="preview-header">
+                <h2 class="section-title">EXTRACTED TEXT PREVIEW</h2>
+                <button class="action-btn" id="clear-btn">Clear</button>
+            </div>
+            <div class="preview-content" id="text-preview">
+                // Extracted text will appear here...
+            </div>
+        </div>
+        
+        <div class="chotha-container">
+            <div class="preview-header">
+                <h2 class="section-title">CHOTHA OUTPUT</h2>
+                <button class="action-btn" id="convert-btn">Convert to Chotha</button>
+            </div>
+            <div class="chotha-content" id="chotha-output">
+                // Chotha notes will appear here...
+                
+                EXAMPLE:
+                DOCUMENT ANALYSIS CHOTHA FORMAT
+                
+                UPLOAD→EXTRACT→CONVERT→DOWNLOAD
+                
+                FORMATTING RULES:
+                FONT: ARIAL MT BLACK | SIZE: 3 | SPACING: 1
+                DENSE & COMPACT (NO WASTED SPACE)
+                
+                CONTENT RULES:
+                INCLUDE ALL IMPORTANT POINTS;
+                USE ULTRA-SHORT, COMPACT FORM;
+                USE '→' FOR PROCESSES/STEPS;
+                USE ';' FOR SEPARATION | '|' FOR FACTS;
+                INCLUDE EXAMPLES (2 AT LEAST);
+                NO LONG SENTENCES → ONLY MICRO-BULLETS;
+                
+                STYLE:
+                NO DECORATIVE BORDERS, EMOJIS, OR TABLES;
+                HEADINGS = UPPERCASE & BOLD;
+                SUBPOINTS = CONCISE WITH ':';
+                DIFFERENCES = FULL PARAMETER NAME → POINT1 / POINT2;
+            </div>
+        </div>
+        
+        <div class="download-options">
+            <button class="download-btn" id="download-doc">Download as DOC</button>
+            <button class="download-btn" id="download-pdf">Download as PDF</button>
+        </div>
+        
+        <footer>
+            <p>Document to Chotha Converter • Process your documents into compact notes</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.getElementById('file-input');
+            const uploadArea = document.getElementById('upload-area');
+            const textPreview = document.getElementById('text-preview');
+            const chothaOutput = document.getElementById('chotha-output');
+            const convertBtn = document.getElementById('convert-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const fileInfo = document.getElementById('file-info');
+            const downloadDoc = document.getElementById('download-doc');
+            const downloadPdf = document.getElementById('download-pdf');
+            
+            // Upload functionality
+            uploadArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.backgroundColor = '#2c3e90';
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.backgroundColor = '#2c3e50';
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.backgroundColor = '#2c3e50';
+                
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    handleFileUpload(e.dataTransfer.files[0]);
+                }
+            });
+            
+            fileInput.addEventListener('change', () => {
+                if (fileInput.files.length) {
+                    handleFileUpload(fileInput.files[0]);
+                }
+            });
+            
+            // Convert to Chotha
+            convertBtn.addEventListener('click', () => {
+                const extractedText = textPreview.textContent;
+                if (!extractedText || extractedText.trim() === '// Extracted text will appear here...') {
+                    alert('Please upload a document first');
+                    return;
+                }
+                
+                // Simulate conversion process
+                chothaOutput.textContent = convertToChotha(extractedText);
+            });
+            
+            // Clear functionality
+            clearBtn.addEventListener('click', () => {
+                textPreview.textContent = '// Extracted text will appear here...';
+                chothaOutput.textContent = '// Chotha notes will appear here...';
+                fileInput.value = '';
+                fileInfo.textContent = 'Supported formats: PDF, DOC, DOCX, PPT, PPTX, TXT';
+            });
+            
+            // Download functionality (simulated)
+            downloadDoc.addEventListener('click', () => {
+                alert('DOC download functionality would be implemented in production');
+            });
+            
+            downloadPdf.addEventListener('click', () => {
+                alert('PDF download functionality would be implemented in production');
+            });
+            
+            // Handle file upload
+            function handleFileUpload(file) {
+                const fileName = file.name;
+                const fileExtension = fileName.split('.').pop().toLowerCase();
+                
+                fileInfo.textContent = `Selected file: ${fileName} (${formatFileSize(file.size)})`;
+                
+                // Simulate file reading
+                if (fileExtension === 'txt') {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        textPreview.textContent = e.target.result;
+                    };
+                    reader.readAsText(file);
+                } else {
+                    // For other formats, we would use specialized libraries in a real application
+                    textPreview.textContent = `Simulated text extraction from ${fileExtension.toUpperCase()} file.\n\nIn a production environment, we would use specialized libraries to extract text from ${fileExtension.toUpperCase()} files.\n\nFor example, a PDF might contain:\n\nDocument Title\nSection Heading\n- Bullet point 1\n- Bullet point 2\n\nMain content would appear here with all the text from your document.`;
+                }
+            }
+            
+            // Format file size
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+            
+            // Simulate Chotha conversion
+            function convertToChotha(text) {
+                // This is a simplified simulation - a real implementation would do actual text analysis
+                return `
+DOCUMENT ANALYSIS CHOTHA
+
+MAIN TOPICS:
+TEXT EXTRACTION → DOCUMENT PROCESSING → CHOTHA CONVERSION
+
+KEY POINTS:
+DOCUMENT UPLOAD: SUPPORTS MULTIPLE FORMATS | PDF; DOC; DOCX; PPT; PPTX; TXT
+TEXT EXTRACTION: SIMULATED FOR DEMO → ACTUAL IMPLEMENTATION USES SPECIALIZED LIBRARIES
+CHOTHA CONVERSION: EXTRACT KEY INFORMATION → CONVERT TO COMPACT FORMAT
+
+FORMATTING:
+FONT: ARIAL MT BLACK | SIZE: 3 | LINE SPACING: 1
+DENSE & COMPACT → NO WASTED SPACE
+INCLUDE ALL IMPORTANT POINTS; CHARACTERS; EXAMPLES
+
+EXAMPLES:
+EXAMPLE 1: UPLOAD PDF → EXTRACT TEXT → CONVERT TO CHOTHA → DOWNLOAD
+EXAMPLE 2: UPLOAD DOCX → EXTRACT HEADINGS → CONVERT TO MICRO-BULLETS
+
+CONVERSION PROCESS:
+ANALYZE TEXT → IDENTIFY KEY POINTS → REMOVE REDUNDANCIES → APPLY CHOTHA FORMATTING
+
+OUTPUT:
+READY FOR EXPORT TO DOC + PDF
+EACH BOX FITS CONTENT WITHOUT GAPS
+`;
+            }
+        });
+    </script>
+</body>
+</html>
